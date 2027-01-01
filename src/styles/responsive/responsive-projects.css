@@ -1,0 +1,606 @@
+/* ==========================================================================
+   Responsive Projects System
+   Isolated responsiveness for /projects archive and /projects/[slug] detail
+   ========================================================================== */
+
+/* --- Projects Archive Page (/projects) --- */
+@media (max-width: 640px) {
+  .project-archive-back-button {
+    top: calc(var(--site-header-height, 80px) + 64px) !important;
+  }
+
+  .folio {
+    padding: 0 12px 64px !important;
+  }
+
+  .folio-intro {
+    height: auto !important;
+    min-height: auto !important;
+    padding: calc(var(--site-header-height, 80px) + 20px) 16px 10px !important;
+  }
+
+  .folio-eyebrow {
+    font-size: 9px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .folio-heading {
+    font-size: clamp(26px, 7.2vw, 38px) !important;
+    letter-spacing: -0.04em !important;
+    line-height: 1.02 !important;
+  }
+
+  /* Compact horizontal scrollable pill filter */
+  .folio-filters {
+    width: max-content !important;
+    max-width: calc(100vw - 24px) !important;
+    height: auto !important;
+    min-height: 44px !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    justify-content: flex-start !important;
+    padding: 6px 12px !important;
+    gap: 6px !important;
+    margin: 12px auto 20px !important;
+    border-radius: 9999px !important;
+    scrollbar-width: none !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  .folio-filters::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .folio-filters button {
+    font-size: 11px !important;
+    white-space: nowrap !important;
+    padding: 7px 12px !important;
+    min-height: 34px !important;
+  }
+
+  /* Grid: 1 column on phone */
+  .folio-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  .folio-card {
+    grid-column: 1 / -1 !important;
+  }
+
+  .folio-frame {
+    height: 64vw !important;
+    max-height: 380px !important;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .folio-caption {
+    font-size: 12px !important;
+    padding-top: 8px !important;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .folio {
+    padding: 0 20px 72px !important;
+  }
+
+  .folio-intro {
+    height: auto !important;
+    min-height: auto !important;
+    padding: calc(var(--site-header-height, 80px) + 24px) 20px 14px !important;
+  }
+
+  .folio-heading {
+    font-size: clamp(34px, 5.2vw, 52px) !important;
+    line-height: 0.98 !important;
+  }
+
+  .folio-filters {
+    width: max-content !important;
+    max-width: calc(100% - 32px) !important;
+    height: auto !important;
+    min-height: 48px !important;
+    padding: 8px 22px !important;
+    gap: 16px !important;
+    margin: 14px auto 22px !important;
+    border-radius: 9999px !important;
+  }
+
+  .folio-filters button {
+    font-size: 12px !important;
+    padding: 6px 10px !important;
+  }
+
+  .folio-strip {
+    display: none !important;
+  }
+
+  .folio-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 24px 14px !important;
+  }
+
+  .folio-card:nth-child(n) {
+    grid-column: span 1 !important;
+  }
+
+  .folio-card:nth-child(3n + 1) {
+    grid-column: 1 / -1 !important;
+  }
+
+  .folio-frame {
+    height: 48vw !important;
+    max-height: 440px !important;
+  }
+
+  .folio-caption {
+    font-size: 13px !important;
+    padding-top: 10px !important;
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1920px) {
+  .folio {
+    max-width: 1820px;
+    margin: 0 auto;
+    padding: 0 24px 90px !important;
+  }
+
+  .folio-intro {
+    height: auto !important;
+    min-height: auto !important;
+    padding-top: calc(var(--site-header-height, 80px) + clamp(20px, 3vh, 32px)) !important;
+    padding-bottom: 14px !important;
+  }
+
+  .folio-heading {
+    font-size: clamp(44px, 3.6vw, 64px) !important;
+    line-height: 0.95 !important;
+  }
+
+  .folio-filters {
+    margin-top: 16px !important;
+    margin-bottom: 22px !important;
+    height: 54px !important;
+    padding: 10px 28px !important;
+    gap: 22px !important;
+    border-radius: 9999px !important;
+  }
+
+  .folio-filters button {
+    font-size: 12px !important;
+  }
+
+  .folio-strip {
+    height: clamp(140px, 11vw, 175px) !important;
+    margin-top: 18px !important;
+    margin-bottom: 24px !important;
+    gap: 10px !important;
+  }
+
+  .folio-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    gap: 36px 12px !important;
+  }
+
+  .folio-card {
+    grid-column: span 4 !important;
+  }
+
+  .folio-card:nth-child(7n+4),
+  .folio-card:nth-child(7n+5),
+  .folio-card:nth-child(7n+6),
+  .folio-card:nth-child(7n+7) {
+    grid-column: span 3 !important;
+  }
+
+  .folio-frame {
+    height: 35vw !important;
+    max-height: 520px !important;
+  }
+
+  .folio-card:nth-child(7n+4) .folio-frame,
+  .folio-card:nth-child(7n+5) .folio-frame,
+  .folio-card:nth-child(7n+6) .folio-frame,
+  .folio-card:nth-child(7n+7) .folio-frame {
+    height: 26vw !important;
+    max-height: 390px !important;
+  }
+}
+
+@media (min-width: 1921px) and (max-width: 2559px) {
+  .folio {
+    max-width: 2280px;
+    margin: 0 auto;
+    padding: 0 40px 100px !important;
+  }
+
+  .folio-intro {
+    height: auto !important;
+    min-height: auto !important;
+    padding-top: calc(var(--site-header-height, 90px) + 36px) !important;
+    padding-bottom: 18px !important;
+  }
+
+  .folio-heading {
+    font-size: clamp(60px, 3.4vw, 76px) !important;
+    line-height: 0.95 !important;
+  }
+
+  .folio-filters {
+    height: 62px !important;
+    padding: 14px 34px !important;
+    gap: 26px !important;
+    margin-top: 20px !important;
+    margin-bottom: 26px !important;
+    border-radius: 9999px !important;
+  }
+
+  .folio-filters button {
+    font-size: 13px !important;
+  }
+
+  .folio-strip {
+    height: 170px !important;
+    margin-top: 20px !important;
+    margin-bottom: 26px !important;
+    gap: 12px !important;
+  }
+
+  .folio-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    gap: 40px 14px !important;
+  }
+
+  .folio-card {
+    grid-column: span 4 !important;
+  }
+
+  .folio-card:nth-child(7n+4),
+  .folio-card:nth-child(7n+5),
+  .folio-card:nth-child(7n+6),
+  .folio-card:nth-child(7n+7) {
+    grid-column: span 3 !important;
+  }
+
+  .folio-frame {
+    height: 32vw !important;
+    max-height: 560px !important;
+  }
+
+  .folio-card:nth-child(7n+4) .folio-frame,
+  .folio-card:nth-child(7n+5) .folio-frame,
+  .folio-card:nth-child(7n+6) .folio-frame,
+  .folio-card:nth-child(7n+7) .folio-frame {
+    height: 24vw !important;
+    max-height: 420px !important;
+  }
+
+  .folio-caption {
+    font-size: 14px !important;
+    padding-top: 12px !important;
+  }
+}
+
+/* --- Project Detail Story Page (/projects/[slug]) --- */
+@media (max-width: 991px) {
+  .project-story {
+    overflow: visible !important;
+  }
+
+  .project-track {
+    width: 100% !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .project-cover {
+    width: 100% !important;
+    height: auto !important;
+    flex: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .project-title-panel {
+    width: 100% !important;
+    min-height: auto !important;
+    padding: calc(var(--site-header-height, 80px) + 24px) 24px 48px !important;
+  }
+
+  .project-title-panel h1 {
+    font-size: clamp(34px, 8vw, 64px) !important;
+    margin-top: 20px !important;
+  }
+
+  .project-thumbnail {
+    width: 100% !important;
+    max-width: 560px !important;
+  }
+
+  .project-thumbnail > div {
+    width: 100% !important;
+    max-width: 560px !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: auto !important;
+    aspect-ratio: 16 / 9 !important;
+  }
+
+  .project-thumbnail-meta {
+    width: 100% !important;
+    max-width: 560px !important;
+  }
+
+  .project-information {
+    width: 100% !important;
+    flex: none !important;
+    padding: 64px 24px !important;
+  }
+
+  .project-information h2 {
+    font-size: clamp(26px, 6vw, 38px) !important;
+    margin-bottom: 36px !important;
+  }
+
+  .project-gallery-image,
+  .project-gallery-image.is-small {
+    width: 100% !important;
+    flex: none !important;
+    padding: 24px 16px !important;
+  }
+
+  .project-gallery-image > div,
+  .project-gallery-image.is-small > div {
+    width: 100% !important;
+    max-width: min(100%, 720px) !important;
+    height: auto !important;
+    min-height: auto !important;
+    aspect-ratio: 4 / 5 !important;
+  }
+
+  .project-next {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    flex: none !important;
+    padding: 64px 24px !important;
+    margin-top: 32px !important;
+  }
+
+  .project-next h2 {
+    font-size: clamp(26px, 6vw, 44px) !important;
+  }
+}
+
+/* ==========================================================================
+   4K & Ultra-Wide Projects System (2560px - 3840px+)
+   Proportional layout and typography for high-res monitors
+   ========================================================================== */
+@media (min-width: 2560px) {
+  .folio {
+    max-width: 2560px;
+    margin: 0 auto;
+    padding: 0 48px 120px !important;
+  }
+
+  /* Eliminate overlap by allowing natural auto height with comfortable padding */
+  .folio-intro {
+    height: auto !important;
+    min-height: auto !important;
+    padding-top: calc(var(--site-header-height, 100px) + 40px) !important;
+    padding-bottom: 18px !important;
+  }
+
+  .folio-heading {
+    font-size: 80px !important;
+    line-height: 0.95 !important;
+  }
+
+  /* Harmonious gap between hero heading, filter bar, and strip */
+  .folio-filters {
+    height: 68px !important;
+    gap: 30px !important;
+    padding: 16px 36px !important;
+    margin-top: 20px !important;
+    margin-bottom: 26px !important;
+    border-radius: 9999px !important;
+  }
+
+  .folio-filters button {
+    font-size: 14px !important;
+  }
+
+  /* Proportional strip height and balanced gap before cards */
+  .folio-strip {
+    margin-top: 20px !important;
+    margin-bottom: 26px !important;
+    height: 180px !important;
+    gap: 14px !important;
+  }
+
+  .folio-grid {
+    gap: 40px 16px !important;
+  }
+
+  .folio-frame {
+    max-height: 620px !important;
+  }
+
+  .folio-caption {
+    font-size: 15px !important;
+    padding-top: 14px !important;
+  }
+
+  .project-title-panel {
+    padding: calc(var(--site-header-height, 100px) + 32px) 60px 50px !important;
+  }
+
+  .project-title-panel h1 {
+    font-size: 104px !important;
+  }
+
+  .project-information {
+    padding: 90px 6vw !important;
+  }
+
+  .project-information h2 {
+    font-size: 54px !important;
+  }
+
+  .project-information dl {
+    font-size: 16px !important;
+  }
+
+  .project-next h2 {
+    font-size: 70px !important;
+  }
+
+  .project-next > p,
+  .project-next > a {
+    max-width: min(68vw, 1800px) !important;
+  }
+
+  .project-next-image {
+    height: min(50svh, 820px) !important;
+  }
+}
+
+@media (min-width: 3840px) {
+  .folio {
+    max-width: 3400px;
+    margin: 0 auto;
+    padding: 0 64px 140px !important;
+  }
+
+  /* Eliminate overlap and give clean breathing room between text and filter */
+  .folio-intro {
+    height: auto !important;
+    min-height: auto !important;
+    padding-top: calc(var(--site-header-height, 128px) + 48px) !important;
+    padding-bottom: 22px !important;
+  }
+
+  .folio-heading {
+    font-size: 100px !important;
+    line-height: 0.96 !important;
+  }
+
+  /* Add clean gap for filter section */
+  .folio-filters {
+    height: 78px !important;
+    gap: 36px !important;
+    padding: 18px 44px !important;
+    margin-top: 24px !important;
+    margin-bottom: 30px !important;
+    border-radius: 9999px !important;
+  }
+
+  .folio-filters button {
+    font-size: 16px !important;
+  }
+
+  /* Eliminate giant whitespace gap before cards in 4K */
+  .folio-strip {
+    margin-top: 24px !important;
+    margin-bottom: 30px !important;
+    height: 210px !important;
+    gap: 18px !important;
+  }
+
+  .folio-grid {
+    gap: 48px 18px !important;
+  }
+
+  .folio-frame {
+    max-height: 760px !important;
+  }
+
+  .folio-caption {
+    font-size: 18px !important;
+    padding-top: 16px !important;
+  }
+
+  .project-title-panel {
+    padding: calc(var(--site-header-height, 128px) + 40px) 90px 70px !important;
+  }
+
+  .project-title-panel h1 {
+    font-size: 82px !important;
+  }
+
+  .project-information {
+    padding: 120px 6vw !important;
+  }
+
+  .project-information h2 {
+    font-size: 72px !important;
+  }
+
+  .project-information dl {
+    font-size: 22px !important;
+  }
+
+  .project-information > a {
+    font-size: 20px !important;
+  }
+
+  .project-next h2 {
+    font-size: 92px !important;
+  }
+
+  .project-next > p,
+  .project-next > a {
+    max-width: min(66vw, 2300px) !important;
+  }
+
+  .project-next-image {
+    height: min(48svh, 980px) !important;
+  }
+}
+
+/* Archive cards are intentionally immediate: no strip, no scroll expansion, no staggered sizing. */
+.folio-strip { display: none !important; }
+.folio-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: clamp(28px, 3vw, 48px) clamp(14px, 1.5vw, 24px) !important; }
+.folio-card,
+.folio-card:nth-child(n),
+.folio-card:nth-child(3n + 1),
+.folio-card:nth-child(7n + 4),
+.folio-card:nth-child(7n + 5),
+.folio-card:nth-child(7n + 6),
+.folio-card:nth-child(7n + 7) { grid-column: auto !important; }
+.folio-frame,
+.folio-card:nth-child(n) .folio-frame,
+.folio-card:nth-child(3n + 1) .folio-frame,
+.folio-card:nth-child(7n + 4) .folio-frame,
+.folio-card:nth-child(7n + 5) .folio-frame,
+.folio-card:nth-child(7n + 6) .folio-frame,
+.folio-card:nth-child(7n + 7) .folio-frame { height: auto !important; max-height: none !important; aspect-ratio: 4 / 5; }
+
+@media (max-width: 1024px) {
+  .folio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+@media (max-width: 640px) {
+  .folio-grid { grid-template-columns: 1fr !important; gap: 24px !important; }
+.folio-frame,
+.folio-card:nth-child(n) .folio-frame { aspect-ratio: 4 / 5; }
+}
+
+/* Keep every archive card the same, shorter height at every viewport. */
+.folio-frame,
+.folio-card:nth-child(n) .folio-frame,
+.folio-card:nth-child(3n + 1) .folio-frame,
+.folio-card:nth-child(7n + 4) .folio-frame,
+.folio-card:nth-child(7n + 5) .folio-frame,
+.folio-card:nth-child(7n + 6) .folio-frame,
+.folio-card:nth-child(7n + 7) .folio-frame {
+  height: auto !important;
+  max-height: none !important;
+  aspect-ratio: 16 / 10 !important;
+}
